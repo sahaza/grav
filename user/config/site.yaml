@@ -20,5 +20,5 @@ seo:
   organization:
     name: 'Mon Site Grav'
     type: 'Organization'
-    logo: 'https://monsite.fr/user/themes/grav-fr/images/logo.png'
+    logo: 'https://monsite.fr/user/themes/grav-fr/images/logo.svg'
     contact_email: 'contact@monsite.fr'

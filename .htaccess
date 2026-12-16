@@ -95,7 +95,7 @@ RewriteRule \.md$ error [F,NC]
 # Block all direct access to files and folders beginning with a dot
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
 # Block access to specific files in the root folder
-RewriteRule ^(LICENSE\.txt|composer\.lock|composer\.json|\.htaccess|install\.php)$ error [F,NC]
+RewriteRule ^(LICENSE\.txt|composer\.lock|composer\.json|\.htaccess|install\.php|set-domain\.php)$ error [F,NC]
 ## End - Security
 
 </IfModule>
@@ -114,8 +114,8 @@ RewriteRule ^(llms\.txt|sitemap\.xml|robots\.txt)$ - [L]
     Header always set X-XSS-Protection "1; mode=block"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
-    # HSTS — décommenter UNIQUEMENT si le site est 100% HTTPS (cPanel SSL/TLS)
-    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    # HSTS — actif par défaut (décommenté). Retirer UNIQUEMENT si le site n'est PAS en HTTPS.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
     # CSP — resserrer 'unsafe-inline' si le thème le permet
     Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
 </IfModule>

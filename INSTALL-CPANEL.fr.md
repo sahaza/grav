@@ -56,25 +56,48 @@ user/config/
 
 ---
 
-## 5. Lancer l'installation web
+## 5. Configurer votre domaine (étape importante)
+
+Avant de lancer l'installation, dites au site quel est votre vrai domaine :
+
+1. Ouvrez `https://votresite.fr/set-domain.php?domaine=www.votredomaine.fr`
+2. Le script met à jour automatiquement `robots.txt`, `sitemap.xml` et la config
+3. **Supprimez `set-domain.php`** (clic droit → Delete)
+
+> Sans cette étape, les URLs canoniques, le sitemap et les métadonnées OG contiendront `monsite.fr` (domaine par défaut).
+
+---
+
+## 6. Lancer l'installation web
 
 1. Ouvrez votre navigateur à l'adresse : `https://votresite.fr/install.php`
-2. Le script vérifie automatiquement votre configuration PHP
+2. Le script vérifie automatiquement votre configuration PHP, crée les dossiers manquants, ajuste les permissions
 3. Cliquez sur **« Installer les dépendances maintenant »** — cela exécute `composer install` via le phar embarqué, sans SSH
 4. Une fois terminé, cliquez sur **« Accéder au site »**
 
 ---
 
-## 6. Sécuriser l'installation
+## 7. Sécuriser l'installation
 
-⚠️ **Supprimez le fichier `install.php`** via File Manager (clic droit → Delete) une fois l'installation terminée.
+⚠️ **Supprimez ces fichiers** via File Manager (clic droit → Delete) :
+- `install.php`
+- `set-domain.php`
 
 ---
 
-## 7. Accéder à l'administration (si le plugin Admin est installé)
+## 8. Installer le plugin Admin (interface de gestion)
 
-- URL : `https://votresite.fr/admin`
-- Créez votre premier compte administrateur lors de la première visite
+1. Téléchargez `grav-plugin-admin.zip` sur [getgrav.org/plugins/admin](https://getgrav.org/plugins/admin)
+2. cPanel → File Manager → `user/plugins/` → Upload → Extract
+3. Allez sur `https://votresite.fr/admin` → créez votre compte administrateur
+
+Voir [user/plugins/README.fr.md](user/plugins/README.fr.md) pour la liste complète des plugins recommandés.
+
+---
+
+## 9. Activer le CDN Cloudflare (gratuit, optionnel mais recommandé)
+
+Suivez le guide [INSTALL-CDN.fr.md](INSTALL-CDN.fr.md) : 5 minutes de configuration pour un site servi depuis 300+ serveurs mondiaux.
 
 ---
 

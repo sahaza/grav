@@ -6,7 +6,7 @@
 {% set meta_desc = page.metadata.description.content|default(config.site.metadata.description)|default('')|e %}
 {% set robots = page.metadata.robots.content|default('index, follow, max-image-preview:large, max-snippet:-1')|e %}
 {% set og_type = page.template == 'blog' ? 'website' : (page.template == 'default' and page.parent.template == 'blog' ? 'article' : 'article') %}
-{% set og_image = page.media.images|first ? page.media.images|first.absolute.url : (site_url ~ '/user/themes/grav-fr/images/og-default.jpg') %}
+{% set og_image = page.media.images|first ? page.media.images|first.absolute.url : (site_url ~ '/user/themes/grav-fr/images/og-default.svg') %}
 {% set lang = 'fr' %}
 {% set twitter_card = 'summary_large_image' %}
 
@@ -75,7 +75,7 @@
         'url': site_url,
         'logo': {
             '@type': 'ImageObject',
-            'url': site_url ~ '/user/themes/grav-fr/images/logo.png'
+            'url': site_url ~ '/user/themes/grav-fr/images/logo.svg'
         }
     },
     'image': og_image,
@@ -102,7 +102,7 @@
         "url": "{{ site_url }}",
         "logo": {
             "@type": "ImageObject",
-            "url": "{{ site_url }}/user/themes/grav-fr/images/logo.png"
+            "url": "{{ site_url }}/user/themes/grav-fr/images/logo.svg"
         },
         "sameAs": []
     },

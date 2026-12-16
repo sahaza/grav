@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
 {% block content %}
-<section class="hero">
-    <div class="container">
-        <h1 data-animate="fade">{{ page.title }}</h1>
+<section class="hero" style="background: linear-gradient(rgb(15 23 42 / 0.55), rgb(15 23 42 / 0.75)), url('{{ url('theme://images/hero-bg.svg') }}') center/cover no-repeat;">
+    <div class="container" style="position: relative; z-index: 1;">
+        <h1 data-animate="fade" style="background: none; -webkit-text-fill-color: white; color: white;">{{ page.title }}</h1>
         {% if page.summary %}
-        <p class="lead" data-animate="fade" data-animate-delay="100">{{ page.summary|raw }}</p>
+        <p class="lead" data-animate="fade" data-animate-delay="100" style="color: #e2e8f0;">{{ page.summary|raw }}</p>
         {% endif %}
         <div class="hero-actions" data-animate="fade" data-animate-delay="200">
             <a href="/blog" class="btn btn-primary btn-lg">📖 Lire le blog</a>
