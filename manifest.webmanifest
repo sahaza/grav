@@ -1,0 +1,23 @@
+{
+  "name": "Mon Site Grav",
+  "short_name": "Grav FR",
+  "description": "Site propulsé par Grav CMS — rapide, sécurisé, 100% français.",
+  "start_url": "/accueil",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "fr-FR",
+  "dir": "ltr",
+  "theme_color": "#6366f1",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%236366f1'/></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["blog", "news", "productivity"],
+  "iarc_rating_id": "eCtnCzeiheLrh6NA"
+}

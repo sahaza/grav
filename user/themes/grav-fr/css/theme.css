@@ -625,3 +625,28 @@ input:focus, textarea:focus, select:focus {
   white-space: nowrap;
   border: 0;
 }
+
+/* ── 19. Optimisations de rendu (Core Web Vitals) ────────── */
+/* content-visibility: évite le rendu des sections hors écran */
+.section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/* font-display: swap — évite le FOIT (Flash of Invisible Text) */
+@font-face {
+  font-family: 'Inter';
+  font-display: swap;
+  src: local('Inter');
+}
+@font-face {
+  font-family: 'Cal Sans';
+  font-display: swap;
+  src: local('Cal Sans');
+}
+
+/* will-change sur les éléments animés au hover pour GPU */
+.card, .post-card, .btn { will-change: transform; }
+
+/* contain: isole le rendu des composants */
+.card, .post-card, .alert { contain: layout style; }

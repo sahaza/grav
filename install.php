@@ -53,17 +53,32 @@ foreach ($recommendedExt as $ext) {
 }
 echo "</ul>\n";
 
-// ── 3. Dossiers accessibles en écriture ───────────────────────────────
+// ── 3. Dossiers accessibles en écriture (auto-création + chmod) ────────
 $writableDirs = ['cache', 'logs', 'assets', 'images', 'backup', 'tmp', 'user/accounts', 'user/data', 'user/pages', 'user/config'];
 
-echo "<h3>Dossiers en écriture (chmod 755 ou 775)</h3><ul>\n";
+// Auto-créer les dossiers manquants
+foreach ($writableDirs as $dir) {
+    $path = GRAV_ROOT . '/' . $dir;
+    if (!is_dir($path)) {
+        @mkdir($path, 0775, true);
+    }
+}
+
+echo "<h3>Dossiers en écriture (auto-créés si absents, chmod 775)</h3><ul>\n";
 foreach ($writableDirs as $dir) {
     $path = GRAV_ROOT . '/' . $dir;
     $exists = is_dir($path);
     $writable = $exists && is_writable($path);
-    check($dir, $writable, !$exists ? 'n\'existe pas' : ($writable ? 'OK' : 'non writable — chmod 775'));
+    if ($exists && !$writable) { @chmod($path, 0775); $writable = is_writable($path); }
+    check($dir, $writable, !$exists ? 'création échouée' : ($writable ? 'OK' : 'non writable — chmod 775 manuellement'));
     if (!$writable) { $errors[] = "Dossier non writable : $dir"; }
 }
+echo "</ul>\n";
+
+// ── 3b. OPcache ──────────────────────────────────────────────────────
+echo "<h3>OPcache (accélération PHP)</h3><ul>\n";
+$opcacheOn = function_exists('opcache_get_status') && @opcache_get_status(false) !== false;
+check('OPcache', $opcacheOn, $opcacheOn ? 'activé' : 'désactivé — voir .user.ini / cPanel > Select PHP Version > OPcache');
 echo "</ul>\n";
 
 // ── 4. Installation des dépendances (vendor/) ────────────────────────

@@ -9,9 +9,11 @@ Ce guide explique comment déployer Grav sur un hébergement cPanel **juste en u
 | Élément | Détail |
 |---|---|
 | **PHP** | 8.3 ou supérieur — *cPanel → Select PHP Version → choisir 8.3+* |
-| **Extensions PHP** | `json`, `ctype`, `session`, `openssl`, `curl`, `zip`, `dom`, `libxml`, `gd`, `fileinfo`, `mbstring` (cocher dans Select PHP Version) |
+| **OPcache** | Cocher dans *Select PHP Version → Options* (accélère PHP ×3) |
+| **Extensions PHP** | `json`, `ctype`, `session`, `openssl`, `curl`, `zip`, `dom`, `libxml`, `gd`, `fileinfo`, `mbstring` |
 | **Extensions recommandées** | `intl`, `exif`, `simplexml`, `pdo_sqlite` |
-| **Permissions** | Dossiers en `775` (voir étape 4) |
+| **.user.ini** | Le fichier `.user.ini` à la racine est lu automatiquement par cPanel : OPcache 256 Mo, memory_limit 256M, sécurité renforcée |
+| **Permissions** | Dossiers en `775` (auto-gérés par `install.php`) |
 
 > 💡 La plupart des hébergeurs cPanel ont PHP 8.3 disponible. Si ce n'est pas le cas, contactez votre hébergeur.
 

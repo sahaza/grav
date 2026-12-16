@@ -18,6 +18,7 @@ languages:
 
 pages:
   theme: grav-fr
+  lazy_index: true
   markdown_output:
     enabled: true
     frontmatter: true
