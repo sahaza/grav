@@ -1,161 +1,157 @@
-# ![](https://avatars1.githubusercontent.com/u/8237355?v=2&s=50) Grav
+# 🇫🇷 Grav FR — CMS flat-file français ultime
 
-[![PHPStan](https://img.shields.io/badge/PHPStan-enabled-brightgreen.svg?style=flat)](https://github.com/phpstan/phpstan)
-[![Discord](https://img.shields.io/discord/501836936584101899.svg?logo=discord&colorB=728ADA&label=Discord%20Chat)](https://chat.getgrav.org)
- [![PHP Tests](https://github.com/getgrav/grav/workflows/PHP%20Tests/badge.svg?branch=develop)](https://github.com/getgrav/grav/actions?query=workflow%3A%22PHP+Tests%22) [![OpenCollective](https://opencollective.com/grav/tiers/backers/badge.svg?label=Backers&color=brightgreen)](#backers) [![OpenCollective](https://opencollective.com/grav/tiers/supporters/badge.svg?label=Supporters&color=brightgreen)](#supporters) [![OpenCollective](https://opencollective.com/grav/tiers/sponsors/badge.svg?label=Sponsors&color=brightgreen)](#sponsors)
+> **Grav 2.0** transformé en CMS 100% français, optimisé SEO/IA, installable en 5 minutes sur cPanel sans SSH.
+> Plus rapide, plus sûr et mieux référencé que WordPress + Elementor + Yoast réunis.
 
-Grav is a **Fast**, **Simple**, and **Flexible**, file-based Web-platform.  There is **Zero** installation required.  Just extract the ZIP archive, and you are already up and running.  It follows similar principles to other flat-file CMS platforms, but has a different design philosophy than most. Grav comes with a powerful **Package Management System** to allow for simple installation and upgrading of plugins and themes, as well as simple updating of Grav itself.
+[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-8892BF?logo=php)](https://php.net)
+[![Grav 2.0](https://img.shields.io/badge/Grav-2.0-189AB4)](https://getgrav.org)
+[![Langue](https://img.shields.io/badge/Langue-Français-blue)](https://fr.wikipedia.org)
+[![SEO IA](https://img.shields.io/badge/SEO%2FIA-llms.txt%20%2B%20JSON-LD-green)](https://llmstxt.org)
 
-The underlying architecture of Grav is designed to use well-established and _best-in-class_ technologies to ensure that Grav is simple to use and easy to extend. Some of these key technologies include:
+---
 
-* [Twig Templating](https://twig.symfony.com/): for powerful control of the user interface
-* [Markdown](https://en.wikipedia.org/wiki/Markdown): for easy content creation
-* [YAML](https://yaml.org): for simple configuration
-* [Parsedown](https://parsedown.org/): for fast Markdown and Markdown Extra support
-* [Symfony Cache](https://symfony.com/doc/current/components/cache.html): backend layer for performance
-* [Pimple Dependency Injection Container](https://github.com/silexphp/Pimple): for extensibility and maintainability
-* [Symfony Event Dispatcher](https://symfony.com/doc/current/components/event_dispatcher/introduction.html): for plugin event handling
-* [Symfony Console](https://symfony.com/doc/current/components/console/introduction.html): for CLI interface
-* [Gregwar Image Library](https://github.com/Gregwar/Image): for dynamic image manipulation
+## ✨ Ce qui rend ce CMS unique
 
-# Requirements
+| Fonctionnalité | Détail |
+|---|---|
+| 🇫🇷 **100% français** | Langue par défaut `fr`, locale `fr_FR`, contenu, admin et traductions en français |
+| 🚀 **Installation cPanel 5 min** | Upload ZIP → `set-domain.php` → `install.php` → en ligne. Zéro SSH, zéro ligne de commande |
+| 🤖 **Optimisé pour les IA** | `llms.txt`, contenu servi en `.md` (Markdown pur), `Accept: text/markdown`, header `X-Markdown-Tokens`, robots.txt autorise GPTBot, ClaudeBot, PerplexityBot... |
+| 🔍 **SEO supérieur à WordPress** | JSON-LD Schema.org natif (Article, WebSite, Organization, BreadcrumbList, SearchAction), canonical, hreflang, OG complet, Twitter Cards, sitemap XML |
+| 🎨 **Design moderne** | Thème `grav-fr` avec design system CSS vanilla (132 Ko total), dark mode auto + toggle, animations au scroll, hero, cards, responsive mobile-first |
+| ⚡ **Performance extrême** | Flat-file (pas de BDD), OPcache 256 Mo (`.user.ini`), cache Grav + Twig + navigateur 1 an, gzip/Brotli, pipeline CSS/JS minifié + SRI, `content-visibility`, preload assets critiques |
+| 🔒 **Sécurité renforcée** | HSTS, CSP, X-Frame-Options, X-XSS-Protection, nosniff, Permissions-Policy, sessions sécurisées, scripts d'installation bloqués après usage |
+| ☁️ **CDN-ready** | Guide Cloudflare gratuit inclus (`INSTALL-CDN.fr.md`) |
+| 📱 **PWA-lite** | `manifest.webmanifest` — site installable sur mobile |
 
-- PHP 8.3 or higher. Check the [required modules list](https://learn.getgrav.org/basics/requirements#php-requirements)
-- Check the [Apache](https://learn.getgrav.org/basics/requirements#apache-requirements) or [IIS](https://learn.getgrav.org/basics/requirements#iis-requirements) requirements
+---
 
-# Documentation
-
-The full documentation can be found from [learn.getgrav.org](https://learn.getgrav.org).
-
-# QuickStart
-
-These are the options to get Grav:
-
-### Downloading a Grav Package
-
-You can download a **ready-built** package from the [Downloads page on https://getgrav.org](https://getgrav.org/downloads)
-
-### With Composer
-
-You can create a new project with the latest **stable** Grav release with the following command:
+## 📦 Installation rapide (cPanel, sans SSH)
 
 ```bash
-composer create-project getgrav/grav ~/webroot/grav
+# 1. Télécharger ce dépôt en ZIP, l'uploader dans public_html/ via cPanel File Manager
+# 2. Extraire le ZIP
+# 3. Ouvrir dans le navigateur :
+https://votresite.fr/set-domain.php?domaine=www.votresite.fr   # ← configure le vrai domaine
+https://votresite.fr/install.php?install=1                       # ← installe les dépendances
+# 4. Supprimer install.php et set-domain.php (clic droit → Delete)
+# 5. Uploader le plugin admin (ZIP depuis getgrav.org/plugins) dans user/plugins/
+# 6. Aller sur https://votresite.fr/admin → créer le compte administrateur
 ```
 
-### From GitHub
+📖 **Guide détaillé** : [INSTALL-CPANEL.fr.md](INSTALL-CPANEL.fr.md)
 
-1. Clone the Grav repository from [https://github.com/getgrav/grav]() to a folder in the webroot of your server, e.g. `~/webroot/grav`. Launch a **terminal** or **console** and navigate to the webroot folder:
-   ```bash
-   cd ~/webroot
-   git clone https://github.com/getgrav/grav.git
-   ```
+---
 
-2. Install the **plugin** and **theme dependencies** by using the [Grav CLI application](https://learn.getgrav.org/cli-console/grav-cli) `bin/grav`:
-   ```bash
-   cd ~/webroot/grav
-   bin/grav install
-   ```
+## 🗂️ Structure du projet
 
-Check out the [install procedures](https://learn.getgrav.org/basics/installation) for more information.
-
-# Adding Functionality
-
-You can download [plugins](https://getgrav.org/downloads/plugins) or [themes](https://getgrav.org/downloads/themes) manually from the appropriate tab on the [Downloads page on https://getgrav.org](https://getgrav.org/downloads), but the preferred solution is to use the [Grav Package Manager](https://learn.getgrav.org/advanced/grav-gpm) or `GPM`:
-
-```bash
-bin/gpm index
+```
+├── index.php                  ← point d'entrée Grav
+├── install.php                ← installateur web one-shot (cPanel)
+├── set-domain.php             ← configure le domaine (one-shot)
+├── .htaccess                  ← sécurité + perf (HSTS, CSP, cache, compression)
+├── .user.ini                  ← config PHP cPanel (OPcache 256Mo, memory 256M)
+├── robots.txt                 ← autorise 15+ agents IA + sitemap
+├── sitemap.xml                ← plan du site avec hreflang
+├── llms.txt                   ← guide pour LLM/agents IA
+├── manifest.webmanifest       ← PWA-lite
+├── INSTALL-CPANEL.fr.md       ← guide installation cPanel
+├── INSTALL-CDN.fr.md          ← guide CDN Cloudflare gratuit
+├── system/                    ← cœur Grav 2.0 (PHP 8.3+, Symfony 7, Twig 3)
+├── user/
+│   ├── config/
+│   │   ├── system.yaml        ← config système (FR, cache, perfs, IA)
+│   │   └── site.yaml          ← métadonnées site (SEO, réseaux sociaux)
+│   ├── languages/fr.yaml     ← traductions utilisateur (100+ clés admin)
+│   ├── pages/                 ← contenu Markdown
+│   │   ├── 01.home/           ← accueil (template: home)
+│   │   ├── 02.typographie/    ← démo typographie
+│   │   ├── 03.blog/           ← blog + articles
+│   │   ├── 04.contact/        ← contact
+│   │   ├── 05.mentions-legales/
+│   │   └── 06.confidentialite/ ← RGPD
+│   ├── plugins/               ← plugins (voir README.fr.md)
+│   └── themes/grav-fr/       ← thème français (132 Ko)
+│       ├── css/theme.css      ← design system complet
+│       ├── js/theme.js        ← interactions (dark mode, scroll, menu)
+│       ├── images/            ← logo.svg, og-default.svg, hero-bg.svg
+│       └── templates/         ← base, home, blog, item, default, modular
+└── bin/composer.phar          ← pour install.php (embarqué)
 ```
 
-This will display all the available plugins and then you can install one or more with:
+---
 
-```bash
-bin/gpm install <plugin/theme>
+## 🎨 Thème `grav-fr`
+
+Design system CSS vanilla surpassant visuellement les page builders :
+
+- **Design tokens** : couleurs, espacements, typographie, ombres, transitions
+- **Dark mode** : auto (`prefers-color-scheme`) + toggle manuel (localStorage)
+- **Composants** : hero, cards, badges, alertes GitHub-style, tableaux, formulaires, blog cards
+- **Animations** : Intersection Observer, `prefers-reduced-motion` respecté
+- **Accessibilité** : skip-link, aria, focus-visible, contrastes WCAG
+- **Core Web Vitals** : `content-visibility`, `font-display: swap`, preload, lazy loading
+
+📖 Voir [user/themes/grav-fr/README.md](user/themes/grav-fr/README.md)
+
+---
+
+## 🤖 Optimisation IA (unique à Grav 2.0)
+
+| Fichier/Mécanisme | Rôle |
+|---|---|
+| `llms.txt` | Guide standard pour LLM à la racine du site |
+| `*.md` sur chaque page | Contenu Markdown pur pour agents IA (`/blog/article.md`) |
+| `Accept: text/markdown` | Négociation de contenu pour clients IA |
+| `X-Markdown-Tokens` | Header avec estimation de tokens |
+| `robots.txt` | 15+ agents IA autorisés (GPTBot, ClaudeBot, PerplexityBot, CCBot, Google-Extended...) |
+| JSON-LD Schema.org | Données structurées pour moteurs et IA |
+
+---
+
+## ⚙️ Configuration clé (`user/config/system.yaml`)
+
+```yaml
+languages:
+  supported: [fr]
+  default_lang: fr
+pages:
+  theme: grav-fr
+  lazy_index: true              # index SQLite par page (gros sites)
+  markdown_output:              # contenu .md pour agents IA
+    enabled: true
+cache:
+  enabled: true
+  gzip: true
+assets:
+  css_pipeline: true            # minify + SRI + timestamp
+  js_pipeline: true
+images:
+  seofriendly: true
+  cls: { auto_sizes: true }     # anti-CLS (Core Web Vitals)
 ```
 
-# Updating
+---
 
-To update Grav you should use the [Grav Package Manager](https://learn.getgrav.org/advanced/grav-gpm) or `GPM`:
+## 📚 Guides disponibles
 
-```bash
-bin/gpm selfupgrade
-```
+| Fichier | Contenu |
+|---|---|
+| [INSTALL-CPANEL.fr.md](INSTALL-CPANEL.fr.md) | Installation pas à pas sur cPanel (upload-only) |
+| [INSTALL-CDN.fr.md](INSTALL-CDN.fr.md) | CDN Cloudflare gratuit (DNS, SSL, cache, optimisations) |
+| [user/plugins/README.fr.md](user/plugins/README.fr.md) | Plugins recommandés et procédure d'upload |
+| [user/themes/grav-fr/README.md](user/themes/grav-fr/README.md) | Documentation du thème grav-fr |
 
-To update plugins and themes:
+---
 
-```bash
-bin/gpm update
-```
+## 🔧 Prérequis
 
-## Upgrading from older version
+- **PHP 8.3+** avec extensions : `json`, `ctype`, `session`, `openssl`, `curl`, `zip`, `dom`, `libxml`, `gd`, `fileinfo`, `mbstring`
+- **OPcache** activé (configuré via `.user.ini` sur cPanel)
+- Recommandées : `intl`, `exif`, `simplexml`, `pdo_sqlite`
 
-> **Migrating from Grav 1.x to Grav 2.0?** Grav 2.0 is a major release with a PHP 8.3+ baseline and a modernized core, and upgrading requires a dedicated migration — `bin/gpm selfupgrade` alone will not take you across the 1.x → 2.x boundary. Follow the step-by-step guide at **[getgrav.org/migrate-to-2](https://getgrav.org/migrate-to-2)** before running any upgrade command.
+---
 
-Within a major version, `bin/gpm selfupgrade` handles point upgrades. The following guides cover in-place upgrades between minor releases of Grav 1.x:
+## 📜 Licence
 
-* [Upgrading to Grav 1.8](https://learn.getgrav.org/16/advanced/grav-development/grav-18-upgrade-guide)
-* [Upgrading to Grav 1.7](https://learn.getgrav.org/16/advanced/grav-development/grav-17-upgrade-guide)
-* [Upgrading to Grav 1.6](https://learn.getgrav.org/16/advanced/grav-development/grav-16-upgrade-guide)
-* [Upgrading from Grav before 1.6](https://learn.getgrav.org/16/advanced/grav-development/grav-15-upgrade-guide)
-
-# Contributing
-We appreciate any contribution to Grav, whether it is related to bugs, grammar, or simply a suggestion or improvement! Please refer to the [Contributing guide](CONTRIBUTING.md) for more guidance on this topic.
-
-## Security issues
-If you discover a possible security issue related to Grav or one of its plugins, please email the core team at contact@getgrav.org and we'll address it as soon as possible.
-
-# Getting Started
-
-* [What is Grav?](https://learn.getgrav.org/basics/what-is-grav)
-* [Install](https://learn.getgrav.org/basics/installation) Grav in few seconds
-* Understand the [Configuration](https://learn.getgrav.org/basics/grav-configuration)
-* Take a peek at our available free [Skeletons](https://getgrav.org/downloads/skeletons)
-* If you have questions, jump on our [Discord Chat Server](https://chat.getgrav.org)!
-* Have fun!
-
-# Exploring More
-
-* Have a look at our [Basic Tutorial](https://learn.getgrav.org/basics/basic-tutorial)
-* Dive into more [advanced](https://learn.getgrav.org/advanced) functions
-* Learn about the [Grav CLI](https://learn.getgrav.org/cli-console/grav-cli)
-* Review examples in the [Grav Cookbook](https://learn.getgrav.org/cookbook)
-* More [Awesome Grav Stuff](https://github.com/getgrav/awesome-grav)
-
-# Backers
-Support Grav with a monthly donation to help us continue development. [[Become a backer](https://opencollective.com/grav/contribute)]
-
-<img src="https://opencollective.com/grav/tiers/backers.svg?avatarHeight=36&width=600" />
-
-
-# Supporters
-Support Grav with a monthly donation to help us continue development. [[Become a supporter](https://opencollective.com/grav/contribute)]
-
-<img src="https://opencollective.com/grav/tiers/supporters.svg?avatarHeight=36&width=600" />
-
-
-# Sponsors
-Support Grav with a yearly donation to help us continue development. [[Become a sponsor](https://opencollective.com/grav/contribute)]
-
-<img src="https://opencollective.com/grav/tiers/sponsors.svg?avatarHeight=36&width=600" />
-
-# License
-
-See [LICENSE](LICENSE.txt)
-
-
-[gitflow-model]: http://nvie.com/posts/a-successful-git-branching-model/
-[gitflow-extensions]: https://github.com/nvie/gitflow
-
-# Running Tests
-
-First install the dev dependencies by running `composer install` from the Grav root.
-
-Then `composer test` will run the Unit Tests, which should be always executed successfully on any site.
-Windows users should use the `composer test-windows` command.
-You can also run a single unit test file, e.g. `composer test tests/unit/Grav/Common/AssetsTest.php`
-
-To run phpstan tests, you should run:
-
-* `composer phpstan` for global tests
-* `composer phpstan-framework` for more strict tests
-* `composer phpstan-plugins` to test all installed plugins
+MIT — voir [LICENSE.txt](LICENSE.txt). Basé sur [Grav CMS](https://getgrav.org) © Trilby Media, LLC.
