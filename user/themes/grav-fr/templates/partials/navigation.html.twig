@@ -1,0 +1,13 @@
+{% set nav_items = [] %}
+{% for p in pages.children.visible %}
+    {% set nav_items = nav_items|merge([{ url: p.url, title: p.menu|default(p.title), active: p.active }]) %}
+{% endfor %}
+<ul>
+    {% for item in nav_items %}
+    <li>
+        <a href="{{ item.url }}" class="{{ item.active ? 'active' : '' }}" {{ item.active ? 'aria-current="page"' : '' }}>
+            {{ item.title }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>

@@ -1,6 +1,7 @@
 ---
 title: Accueil
 menu: Accueil
+template: home
 body_classes: title-center title-h1h2
 metadata:
   description: 'Bienvenue sur Mon Site Grav — un site rapide, sécurisé et 100% français propulsé par le CMS flat-file Grav 2.0.'

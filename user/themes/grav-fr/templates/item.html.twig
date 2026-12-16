@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+<article class="section" style="padding-top: var(--space-10);">
+    <div class="container">
+        <header class="article-header" data-animate="fade">
+            <div class="article-meta">
+                <time datetime="{{ page.date|date('c') }}">{{ page.date|date('d/m/Y') }}</time>
+                {% for cat in page.taxonomy.categorie|default([]) %}
+                <span class="badge">{{ cat }}</span>
+                {% endfor %}
+                {% for tag in page.taxonomy.etiquette|default([]) %}
+                <span class="badge badge-success">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            <h1>{{ page.title }}</h1>
+            <p class="lead">{{ page.summary|raw }}</p>
+        </header>
+
+        <div class="article-content" data-animate>
+            {{ page.content|raw }}
+        </div>
+
+        <nav style="max-width: 48rem; margin: var(--space-12) auto 0; display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: var(--space-6);">
+            {% set prev = page.prevSibling() %}
+            {% set next = page.nextSibling() %}
+            {% if prev %}<a href="{{ prev.url }}" class="btn btn-secondary btn-sm">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+            <a href="{{ page.parent.url }}" class="btn btn-secondary btn-sm">↑ Tous les articles</a>
+            {% if next %}<a href="{{ next.url }}" class="btn btn-secondary btn-sm">{{ next.title }} →</a>{% else %}<span></span>{% endif %}
+        </nav>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+<section class="section" style="padding-top: var(--space-10);">
+    <div class="container">
+        <div class="article-header" data-animate="fade">
+            <h1>{{ page.title }}</h1>
+            {% if page.summary %}<p class="lead">{{ page.summary|raw }}</p>{% endif %}
+        </div>
+
+        <div class="blog-grid">
+            {% for post in page.collection() %}
+            <article class="post-card" data-animate>
+                {% if post.media.images|first %}
+                <div class="post-card-image">
+                    <a href="{{ post.url }}"><img src="{{ post.media.images|first.url }}" alt="{{ post.title }}" loading="lazy"></a>
+                </div>
+                {% endif %}
+                <div class="post-card-body">
+                    <div class="post-card-meta">
+                        <time datetime="{{ post.date|date('c') }}">{{ post.date|date('d/m/Y') }}</time>
+                        {% for cat in post.taxonomy.categorie|default([]) %}
+                        <span class="badge">{{ cat }}</span>
+                        {% endfor %}
+                    </div>
+                    <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                    <p>{{ post.summary|raw }}</p>
+                </div>
+                <div class="post-card-footer">
+                    <span>{{ post.taxonomy.etiquette|default([])|join(', ') }}</span>
+                    <span>Lire →</span>
+                </div>
+            </article>
+            {% else %}
+            <p class="text-muted text-center">Aucun article pour le moment.</p>
+            {% endfor %}
+        </div>
+
+        {% if config.get('plugins.pagination.enabled') and page.collection().params.pagination %}
+        <nav aria-label="Pagination" style="margin-top: var(--space-10); display: flex; justify-content: center; gap: var(--space-2);">
+            {{ pagination()|raw }}
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

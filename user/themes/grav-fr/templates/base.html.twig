@@ -1,0 +1,54 @@
+{% set theme_config = config.themes['grav-fr'] %}
+{% set accent = theme_config.apparence.accent_color|default('#6366f1') %}
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ accent }}">
+
+    {% include 'partials/seo-head.html.twig' %}
+
+    <style>:root { --accent: {{ accent }}; --accent-hover: {{ accent }}; }</style>
+
+    {% do assets.addCss('theme://css/theme.css', { priority: 100 }) %}
+    {% do assets.addInlineCss(':root{--accent:' ~ accent ~ '}', { priority: 101 }) %}
+    {{ assets.css()|raw }}
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='{{ accent }}'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body class="{{ page.header.body_classes|default('') }}">
+
+    <a href="#main" class="sr-only">Aller au contenu principal</a>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="{{ home_url }}" class="site-logo">
+                <span class="logo-dot"></span>
+                {{ config.site.title }}
+            </a>
+
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+                {% include 'partials/navigation.html.twig' %}
+            </nav>
+
+            <button class="theme-toggle" aria-label="Changer de thème">🌙</button>
+        </div>
+    </header>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'partials/footer.html.twig' %}
+
+    {% do assets.addJs('theme://js/theme.js', { defer: true, priority: 100 }) %}
+    {{ assets.js()|raw }}
+</body>
+</html>

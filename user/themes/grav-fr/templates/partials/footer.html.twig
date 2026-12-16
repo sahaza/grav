@@ -1,0 +1,56 @@
+{% set theme_config = config.themes['grav-fr'] %}
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="{{ home_url }}" class="site-logo" style="margin-bottom: var(--space-4); display: inline-flex;">
+                    <span class="logo-dot"></span>
+                    {{ config.site.title }}
+                </a>
+                <p style="color: var(--text-secondary); font-size: var(--text-sm); max-width: 20rem;">
+                    {{ config.site.metadata.description|default('') }}
+                </p>
+                {% if theme_config.social.twitter or theme_config.social.linkedin or theme_config.social.github %}
+                <div style="display: flex; gap: var(--space-3); margin-top: var(--space-4);">
+                    {% if theme_config.social.twitter %}<a href="https://twitter.com/{{ theme_config.social.twitter|replace({'@': ''}) }}" aria-label="Twitter/X" rel="noopener">𝕏</a>{% endif %}
+                    {% if theme_config.social.linkedin %}<a href="{{ theme_config.social.linkedin }}" aria-label="LinkedIn" rel="noopener">in</a>{% endif %}
+                    {% if theme_config.social.github %}<a href="{{ theme_config.social.github }}" aria-label="GitHub" rel="noopener">GH</a>{% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    {% for p in pages.children.visible %}
+                    <li><a href="{{ p.url }}">{{ p.menu|default(p.title) }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="https://learn.getgrav.org" rel="noopener">Documentation Grav</a></li>
+                    <li><a href="https://getgrav.org/downloads" rel="noopener">Téléchargements</a></li>
+                    <li><a href="/llms.txt">llms.txt (IA)</a></li>
+                    <li><a href="/sitemap.xml">Sitemap XML</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Légal</h4>
+                <ul>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/mentions-legales">Mentions légales</a></li>
+                    <li><a href="/confidentialite">Confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span data-year>{{ 'now'|date('Y') }}</span> {{ config.site.title }} — Propulsé par <a href="https://getgrav.org" rel="noopener">Grav CMS</a></span>
+            <span>Version Markdown pour IA : <a href="{{ page.url }}.md">.md</a></span>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,83 @@
+name: Grav FR
+version: 2.0.0
+description: Thème français moderne avec design system complet — surpassant visuellement les page builders comme Elementor. Sans dépendance externe.
+author: Mon Site
+homepage: https://monsite.fr
+keywords: grav, theme, français, seo, ia, moderne, responsive, dark-mode
+
+form:
+  validation: loose
+  fields:
+    tabs:
+      type: tabs
+      fields:
+        apparence:
+          type: tab
+          title: Apparence
+          fields:
+            accent_color:
+              type: colorpicker
+              label: Couleur d'accent
+              default: '#6366f1'
+            dark_mode:
+              type: toggle
+              label: Mode sombre automatique
+              default: 1
+              highlight: 1
+              options:
+                1: Oui
+                0: Non
+            font_display:
+              type: select
+              label: Police de titres
+              default: 'cal-sans'
+              options:
+                cal-sans: 'Cal Sans (moderne)'
+                inter: 'Inter (lisible)'
+                system: 'Système'
+            radius:
+              type: select
+              label: Rayon des coins
+              default: 'medium'
+              options:
+                none: 'Aucun'
+                small: 'Petit'
+                medium: 'Moyen'
+                large: 'Grand'
+                full: 'Complet (pilule)'
+
+        performance:
+          type: tab
+          title: Performance
+          fields:
+            animations:
+              type: toggle
+              label: Animations au scroll
+              default: 1
+              options:
+                1: Oui
+                0: Non
+            lazy_images:
+              type: toggle
+              label: Chargement différé des images
+              default: 1
+              options:
+                1: Oui
+                0: Non
+
+        social:
+          type: tab
+          title: Réseaux sociaux
+          fields:
+            twitter:
+              type: text
+              label: Compte Twitter/X
+              placeholder: '@monsitegrav'
+            linkedin:
+              type: text
+              label: Page LinkedIn
+              placeholder: 'https://linkedin.com/company/...'
+            github:
+              type: text
+              label: GitHub
+              placeholder: 'https://github.com/...'

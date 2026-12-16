@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+{% for module in page.collection() %}
+    <section class="section {{ loop.index is odd ? '' : 'section-alt' }}" id="{{ module.slug }}">
+        <div class="container">
+            {{ module.content|raw }}
+        </div>
+    </section>
+{% endfor %}
+{% endblock %}

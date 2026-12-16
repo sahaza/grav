@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1 data-animate="fade">{{ page.title }}</h1>
+        {% if page.summary %}
+        <p class="lead" data-animate="fade" data-animate-delay="100">{{ page.summary|raw }}</p>
+        {% endif %}
+        <div class="hero-actions" data-animate="fade" data-animate-delay="200">
+            <a href="/blog" class="btn btn-primary btn-lg">📖 Lire le blog</a>
+            <a href="/contact" class="btn btn-secondary btn-lg">✉️ Nous contacter</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="article-content" data-animate>
+            {{ page.content|raw }}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="text-center" data-animate>Pourquoi Grav ?</h2>
+        <div class="grid grid-3" style="margin-top: var(--space-10);">
+            <div class="card" data-animate>
+                <div class="card-icon">⚡</div>
+                <h3>Ultra-rapide</h3>
+                <p>Pas de base de données, pas de requête SQL. Chaque page est servie en quelques millisecondes.</p>
+            </div>
+            <div class="card" data-animate data-animate-delay="100">
+                <div class="card-icon">🔒</div>
+                <h3>Sécurisé par défaut</h3>
+                <p>Surface d'attaque minimale, en-têtes CSP, sessions modernes. Moins de risques que WordPress.</p>
+            </div>
+            <div class="card" data-animate data-animate-delay="200">
+                <div class="card-icon">🤖</div>
+                <h3>Pensé pour l'IA</h3>
+                <p>Contenu servi en Markdown aux agents IA, llms.txt, Schema.org complet. Le futur du SEO.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="text-center" data-animate>Derniers articles</h2>
+        <div class="blog-grid" style="margin-top: var(--space-10);">
+            {% for post in page.find('/blog').children.order('date', 'desc').limit(3) %}
+            <article class="post-card" data-animate>
+                <div class="post-card-body">
+                    <div class="post-card-meta">
+                        <time datetime="{{ post.date|date('c') }}">{{ post.date|date('d/m/Y') }}</time>
+                        {% for cat in post.taxonomy.categorie|default([]) %}
+                        <span class="badge">{{ cat }}</span>
+                        {% endfor %}
+                    </div>
+                    <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                    <p>{{ post.summary|raw }}</p>
+                </div>
+                <div class="post-card-footer">
+                    <span>Lire l'article →</span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

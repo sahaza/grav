@@ -1,6 +1,7 @@
 ---
 title: Premier article
 menu: Premier article
+template: item
 date: 2025-01-15
 metadata:
     description: 'Découvrez pourquoi Grav CMS est un excellent choix : rapide, sécurisé, sans base de données, chaque page est un simple fichier Markdown.'

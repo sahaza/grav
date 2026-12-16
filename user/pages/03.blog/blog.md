@@ -1,6 +1,7 @@
 ---
 title: Blog
 menu: Blog
+template: blog
 content:
     items: '@self.children'
     order:
