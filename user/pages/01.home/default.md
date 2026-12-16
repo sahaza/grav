@@ -1,63 +1,63 @@
 ---
-title: Home
+title: Accueil
 body_classes: title-center title-h1h2
 ---
 
-# Say Hello to Grav 2.0!
-## installation successful...
+# Bienvenue sur Grav 2.0 !
+## Installation réussie...
 
-Congratulations! You have installed the **Base Grav 2.0 Package** that provides a **simple page** and the new default **Quark 2** theme to get you started — built on [Blades CSS](https://blades.ninja/) (the actively maintained successor to Pico CSS), Font Awesome 7, and a refined typographic system with light/dark/auto appearance.
+Félicitations ! Vous avez installé le **package de base Grav 2.0** qui fournit une **page simple** et le nouveau thème par défaut **Quark 2** pour bien démarrer — construit sur [Blades CSS](https://blades.ninja/) (le successeur activement maintenu de Pico CSS), Font Awesome 7, et un système typographique raffiné avec apparence claire/sombre/auto.
 
 > [!WARNING]
-> If you see a **404 Error** when you click `Typography` in the menu, please refer to the [troubleshooting guide](http://learn.getgrav.org/troubleshooting/page-not-found).
+> Si vous voyez une **erreur 404** en cliquant sur `Typographie` dans le menu, veuillez consulter le [guide de dépannage](http://learn.getgrav.org/troubleshooting/page-not-found).
 
-### Find out all about Grav
+### Tout savoir sur Grav
 
-* Learn about **Grav** by checking out our dedicated [Learn Grav](https://learn.getgrav.org) site.
-* Download **plugins**, **themes**, and Grav **skeleton** packages from the [Grav Downloads](https://getgrav.org/downloads) page.
-* Follow the [Grav Development Blog](https://getgrav.org/blog) to keep up with the latest happenings in the Grav-verse.
-* Browse the source on [GitHub](https://github.com/getgrav/grav) and file issues or pull requests there.
+* Découvrez **Grav** sur notre site dédié [Learn Grav](https://learn.getgrav.org).
+* Téléchargez des **plugins**, des **thèmes** et des packages **skeleton** depuis la page [Téléchargements de Grav](https://getgrav.org/downloads).
+* Suivez le [Blog de développement Grav](https://getgrav.org/blog) pour rester informé des dernières nouveautés.
+* Consultez le code source sur [GitHub](https://github.com/getgrav/grav) et signalez des problèmes ou proposez des pull requests.
 
 > [!TIP]
-> If you want a more **full-featured** base install, check out the [**Skeleton** packages available in the downloads](https://getgrav.org/downloads) — several have already been updated for Grav 2.0.
+> Si vous souhaitez une installation de base **plus complète**, découvrez les [**packages Skeleton** disponibles dans les téléchargements](https://getgrav.org/downloads) — plusieurs ont déjà été mis à jour pour Grav 2.0.
 
-### Edit this Page
+### Modifier cette page
 
-To edit this page, navigate to the folder you installed **Grav** into, and browse to the `user/pages/01.home` folder. Open `default.md` in your [editor of choice](https://learn.getgrav.org/basics/requirements). You'll see the content of this page written in [Markdown format](https://learn.getgrav.org/content/markdown).
+Pour modifier cette page, rendez-vous dans le dossier où vous avez installé **Grav**, puis naviguez jusqu'au dossier `user/pages/01.home`. Ouvrez `default.md` dans [l'éditeur de votre choix](https://learn.getgrav.org/basics/requirements). Vous y trouverez le contenu de cette page rédigé en [Markdown](https://learn.getgrav.org/content/markdown).
 
-### Create a New Page
+### Créer une nouvelle page
 
-Creating a new page is a simple affair in **Grav**. Follow these steps:
+Créer une nouvelle page est simple avec **Grav**. Suivez ces étapes :
 
-1. Navigate to your pages folder — `user/pages/` — and create a new folder. In this example, we'll use [explicit default ordering](https://learn.getgrav.org/content/content-pages) and call the folder `03.mypage`.
-2. Launch your text editor and paste in the following sample content:
+1. Rendez-vous dans votre dossier de pages — `user/pages/` — et créez un nouveau dossier. Dans cet exemple, nous utiliserons l'[ordonnancement explicite par défaut](https://learn.getgrav.org/content/content-pages) et appellerons le dossier `03.ma-page`.
+2. Lancez votre éditeur de texte et collez le contenu d'exemple suivant :
 
         ---
-        title: My New Page
+        title: Ma Nouvelle Page
         ---
-        # My New Page!
+        # Ma Nouvelle Page !
 
-        This is the body of **my new page** and I can easily use _Markdown_ syntax here.
+        Voici le corps de **ma nouvelle page** où je peux facilement utiliser la syntaxe _Markdown_.
 
-3. Save this file in `user/pages/03.mypage/` as `default.md`. That tells **Grav** to render the page using the **default** template from Quark 2.
-4. Reload your browser to see your new page appear in the menu.
+3. Enregistrez ce fichier dans `user/pages/03.ma-page/` sous le nom `default.md`. Cela indique à **Grav** de rendre la page avec le template **default** du thème Quark 2.
+4. Rechargez votre navigateur pour voir votre nouvelle page apparaître dans le menu.
 
 > [!NOTE]
-> The page will automatically show up in the menu after the **Typography** item. If you want a different label, add `menu: My Page` between the dashes in the front matter — this is the YAML header block, where all per-page options are configured.
+> La page apparaîtra automatiquement dans le menu après l'élément **Typographie**. Si vous voulez une étiquette différente, ajoutez `menu: Ma Page` entre les tirets dans le front matter — c'est le bloc d'en-tête YAML où toutes les options de la page sont configurées.
 
-### What's new in Grav 2.0
+### Nouveautés de Grav 2.0
 
-Grav 2.0 is the biggest release in the project's history — a modernized core, a rebuilt admin, a fresh default theme, and an updated dependency stack. Most of what you already know still works, but everything underneath has been sharpened.
+Grav 2.0 est la plus grande version de l'histoire du projet — un cœur modernisé, une administration reconstruite, un nouveau thème par défaut et une pile de dépendances mise à jour. La plupart de ce que vous connaissez déjà fonctionne toujours, mais tout ce qui est sous le capot a été affûté.
 
-* **PHP 8.3+** baseline, with a modernized core and typed internals throughout.
-* **Symfony 7 + Twig 3** dependency stack, bringing the latest framework improvements and long-term support.
-* **Quark 2** as the default theme — [Blades CSS](https://blades.ninja/), Font Awesome 7, auto/light/dark mode with `localStorage` persistence, locally-hosted Cal Sans + Inter fonts, and a refined Cal.com-inspired design system.
-* **Admin 2.0** — a fully API-powered SPA interface that's dramatically faster, more responsive, and decoupled from page renders. Navigation, form saves, and media operations no longer trigger full reloads.
-* **Public REST API** — the same endpoints that power Admin 2.0 are available to your own tools and integrations.
-* **GitHub Markdown Alerts** — the legacy `markdown-notices` plugin has been replaced by `github-markdown-alerts`, using the familiar `> [!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]` syntax.
-* **Refined caching and asset pipeline** — cleaner invalidation, faster cold starts, and smarter dependency fingerprinting.
-* **Hardened security defaults** — tightened CSP headers, modern session handling, and improved input sanitization across core plugins.
-* **Better developer ergonomics** — stricter type hints, cleaner event signatures, and clearer deprecation paths.
+* **PHP 8.3+** requis, avec un cœur modernisé et des internes typés partout.
+* Pile **Symfony 7 + Twig 3**, apportant les dernières améliorations du framework et un support à long terme.
+* **Quark 2** comme thème par défaut — [Blades CSS](https://blades.ninja/), Font Awesome 7, mode auto/clair/sombre persisté via `localStorage`, polices Cal Sans + Inter hébergées localement, et un système de design inspiré de Cal.com.
+* **Admin 2.0** — une interface SPA entièrement alimentée par API, nettement plus rapide, plus réactive et découplée des rendus de pages. Navigation, sauvegardes de formulaires et opérations sur les médias ne déclenchent plus de rechargements complets.
+* **API REST publique** — les mêmes points d'accès qui alimentent Admin 2.0 sont disponibles pour vos propres outils et intégrations.
+* **Alertes Markdown GitHub** — le plugin historique `markdown-notices` a été remplacé par `github-markdown-alerts`, utilisant la syntaxe familière `> [!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]`.
+* **Mise en cache et pipeline d'assets raffinés** — invalidation plus propre, démarrages à froid plus rapides et empreintes de dépendances plus intelligentes.
+* **Sécurité renforcée par défaut** — en-têtes CSP resserrés, gestion moderne des sessions et assainissement des entrées amélioré dans les plugins du cœur.
+* **Meilleure ergonomie développeur** — typages plus stricts, signatures d'événements plus claires et chemins de dépréciation plus nets.
 
 > [!IMPORTANT]
-> Upgrading from Grav 1.x requires a migration. Follow the step-by-step guide at [getgrav.org/migrate-to-2](https://getgrav.org/migrate-to-2) — it covers pre-flight checks, the migration itself, and what to verify afterward.
+> La mise à niveau depuis Grav 1.x nécessite une migration. Suivez le guide étape par étape sur [getgrav.org/migrate-to-2](https://getgrav.org/migrate-to-2) — il couvre les vérifications préalables, la migration elle-même et ce qu'il faut vérifier ensuite.

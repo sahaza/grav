@@ -1,7 +1,8 @@
-title: Grav
+title: Mon Site Grav
 author:
-  name: Joe Bloggs
-  email: 'joe@example.com'
+  name: Jean Dupont
+  email: 'contact@monsite.fr'
 metadata:
-    description: 'Grav is an easy to use, yet powerful, open source flat-file CMS'
-
+  description: 'Un site propulsé par Grav, le CMS flat-file rapide, simple et puissant.'
+  keywords: 'grav, cms, flat-file, site français'
+taxonomies: [categorie, etiquette]

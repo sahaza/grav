@@ -1,5 +1,20 @@
+timezone: 'Europe/Paris'
+default_locale: 'fr_FR'
+
 home:
-  alias: '/home'
+  alias: '/accueil'
+  hide_in_urls: true
+
+languages:
+  supported: [fr]
+  default_lang: fr
+  include_default_lang: false
+  include_default_lang_file_extension: false
+  translations: true
+  translations_fallback: true
+  session_store_active: false
+  http_accept_language: false
+  override_locale: true
 
 pages:
   theme: quark2
