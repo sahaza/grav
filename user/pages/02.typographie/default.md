@@ -1,6 +1,14 @@
 ---
 title: Typographie
 menu: Typographie
+metadata:
+  description: 'Découvrez la typographie du thème Quark 2 de Grav : titres, paragraphes, listes, tableaux, citations et alertes Markdown en français.'
+  keywords: 'typographie, markdown, grav, quark, mise en page, css'
+  robots: 'index, follow, max-image-preview:large'
+  og:title: 'Typographie — Démonstration Markdown et composants du thème Quark 2'
+  twitter:card: 'summary_large_image'
+seo:
+  type: article
 ---
 
 > [!NOTE]

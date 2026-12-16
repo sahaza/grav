@@ -1,0 +1,148 @@
+{% set site_url = url('/', true) | trim('/') %}
+{% set page_url = page.url(true) %}
+{% set full_url = site_url ~ page_url %}
+{% set title = page.title|e %}
+{% set site_title = config.site.title|e %}
+{% set meta_desc = page.metadata.description.content|default(config.site.metadata.description)|default('')|e %}
+{% set robots = page.metadata.robots.content|default('index, follow, max-image-preview:large, max-snippet:-1')|e %}
+{% set og_type = page.template == 'blog' ? 'website' : (page.template == 'default' and page.parent.template == 'blog' ? 'article' : 'article') %}
+{% set og_image = page.media.images|first ? page.media.images|first.absolute.url : (site_url ~ '/user/themes/grav-fr/images/og-default.jpg') %}
+{% set lang = 'fr' %}
+{% set twitter_card = 'summary_large_image' %}
+
+<!-- ── SEO Fondamental ─────────────────────────── -->
+<title>{{ title }} | {{ site_title }}</title>
+<meta name="description" content="{{ meta_desc }}">
+<meta name="robots" content="{{ robots }}">
+<link rel="canonical" href="{{ full_url }}">
+<meta name="language" content="{{ lang }}">
+<meta name="author" content="{{ config.site.author.name|e }}">
+
+<!-- ── Open Graph (Facebook, LinkedIn, WhatsApp...) ── -->
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ site_title }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ meta_desc }}">
+<meta property="og:url" content="{{ full_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:updated_time" content="{{ page.date|date('c') }}">
+{% if og_type == 'article' %}
+<meta property="article:published_time" content="{{ page.date|date('c') }}">
+<meta property="article:modified_time" content="{{ page.modified|date('c') }}">
+<meta property="article:author" content="{{ config.site.author.name|e }}">
+{% for tag in page.taxonomy.etiquette|default([]) %}
+<meta property="article:tag" content="{{ tag|e }}">
+{% endfor %}
+{% endif %}
+
+<!-- ── Twitter / X Cards ──────────────────────── -->
+<meta name="twitter:card" content="{{ twitter_card }}">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ meta_desc }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<meta name="twitter:url" content="{{ full_url }}">
+
+<!-- ── IA / Agents (LLM-readable) ────────────── -->
+<meta name="ai-content-type" content="text/markdown">
+<meta name="ai-indexing" content="allowed">
+<link rel="alternate" type="text/markdown" href="{{ markdown_url(page)|default(full_url ~ '.md')|e }}" title="Version Markdown pour agents IA">
+
+<!-- ── Hreflang (monolingue FR) ──────────────── -->
+<link rel="alternate" hreflang="fr" href="{{ full_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ full_url }}">
+
+<!-- ── Schema.org JSON-LD ─────────────────────── -->
+{% set jsonld = {
+    '@context': 'https://schema.org',
+    '@type': og_type == 'article' ? 'Article' : 'WebPage',
+    'headline': title,
+    'description': meta_desc,
+    'url': full_url,
+    'inLanguage': 'fr-FR',
+    'datePublished': page.date|date('c'),
+    'dateModified': page.modified|date('c'),
+    'author': {
+        '@type': 'Person',
+        'name': config.site.author.name|e,
+        'email': config.site.author.email|e
+    },
+    'publisher': {
+        '@type': 'Organization',
+        'name': site_title,
+        'url': site_url,
+        'logo': {
+            '@type': 'ImageObject',
+            'url': site_url ~ '/user/themes/grav-fr/images/logo.png'
+        }
+    },
+    'image': og_image,
+    'mainEntityOfPage': {
+        '@type': 'WebPage',
+        '@id': full_url
+    }
+} %}
+{% set jsonld_flags = constant('JSON_UNESCAPED_SLASHES') + constant('JSON_UNESCAPED_UNICODE') + constant('JSON_PRETTY_PRINT') %}
+<script type="application/ld+json">{{ jsonld|json_encode(jsonld_flags)|raw }}</script>
+
+<!-- ── WebSite + Organization (site-level) ────── -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ site_title }}",
+    "url": "{{ site_url }}",
+    "inLanguage": "fr-FR",
+    "description": "{{ config.site.metadata.description|default('')|e }}",
+    "publisher": {
+        "@type": "Organization",
+        "name": "{{ site_title }}",
+        "url": "{{ site_url }}",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "{{ site_url }}/user/themes/grav-fr/images/logo.png"
+        },
+        "sameAs": []
+    },
+    "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "{{ site_url }}/recherche?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+    }
+}
+</script>
+
+<!-- ── Fil d'Ariane (BreadcrumbList) ──────────── -->
+{% if page.parent and page.parent.routable %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "{{ site_url }}/accueil"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "{{ page.parent.title|e }}",
+            "item": "{{ site_url }}{{ page.parent.url }}"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "{{ title }}",
+            "item": "{{ full_url }}"
+        }
+    ]
+}
+</script>
+{% endif %}

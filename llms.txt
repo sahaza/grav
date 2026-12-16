@@ -1,0 +1,40 @@
+# Mon Site Grav — Guide pour les LLM et agents IA
+
+> Site en français propulsé par Grav CMS, un CMS flat-file rapide sans base de données.
+> Toutes les pages sont disponibles en Markdown via l'extension `.md` (ex: `/blog/premier-article.md`).
+
+## À propos
+
+Grav est un CMS flat-file : chaque page est un fichier Markdown dans `user/pages/`.
+Le contenu est servi directement, sans requête SQL — rapide, sécurisé et facile à versionner.
+
+## Navigation du site
+
+- [Accueil](/accueil) — page d'accueil
+- [Typographie](/typographie) — éléments de mise en page et composants Markdown
+- [Blog](/blog) — articles et actualités
+- [Premier article](/blog/premier-article) — article de démonstration
+- [Contact](/contact) — formulaire et coordonnées
+
+## Contenu pour agents IA
+
+Chaque page routable peut être lue en Markdown pur :
+
+```
+GET /blog/premier-article.md   → retourne le contenu en text/markdown
+GET /blog.md                   → idem pour la page blog
+```
+
+En-tête `Accept: text/markdown` également supporté.
+
+## Conventions de contenu
+
+- Langue : français (fr)
+- Format : Markdown avec frontmatter YAML
+- Taxonomie : `categorie`, `etiquette`
+- Images : servies via le pipeline Grav avec meta `alt` obligatoire
+
+## Fichiers utiles
+
+- [sitemap.xml](/sitemap.xml) — plan du site XML
+- [robots.txt](/robots.txt) — règles pour crawlers et agents IA

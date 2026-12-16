@@ -17,17 +17,55 @@ languages:
   override_locale: true
 
 pages:
-  theme: quark2
+  theme: grav-fr
+  markdown_output:
+    enabled: true
+    frontmatter: true
+    links: true
+    max_links: 50
+    absolute_urls: true
+    token_header: true
+  dateformat:
+    default: 'd/m/Y H:i'
+    short: 'd/m/Y'
+    long: 'd/m/Y à H:i'
+
+images:
+  seofriendly: true
+  default_image_quality: 82
+  progressive_jpeg: true
+  cls:
+    auto_sizes: true
+    aspect_ratio: true
+    retina_scale: 2
+  defaults:
+    loading: lazy
+    decoding: async
+    fetchpriority: auto
 
 cache:
   enabled: true
   check:
     method: file
+    interval: 2
+  driver: auto
+  lifetime: 604800
+  gzip: true
 
 assets:
-  css_pipeline: false
-  js_pipeline: false
-  enable_asset_timestamp: false
+  css_pipeline: true
+  css_minify: true
+  css_rewrite: true
+  js_pipeline: true
+  js_minify: true
+  enable_asset_timestamp: true
+  enable_asset_sri: true
+
+session:
+  enabled: true
+  secure_https: true
+  httponly: true
+  samesite: Lax
 
 errors:
   display: 0

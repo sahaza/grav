@@ -95,10 +95,48 @@ RewriteRule \.md$ error [F,NC]
 # Block all direct access to files and folders beginning with a dot
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
 # Block access to specific files in the root folder
-RewriteRule ^(LICENSE\.txt|composer\.lock|composer\.json|\.htaccess)$ error [F,NC]
+RewriteRule ^(LICENSE\.txt|composer\.lock|composer\.json|\.htaccess|install\.php)$ error [F,NC]
 ## End - Security
 
 </IfModule>
+
+# Begin - SEO & AI files (allow direct access)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(llms\.txt|sitemap\.xml|robots\.txt)$ - [L]
+</IfModule>
+# End - SEO & AI files
+
+# Begin - Security headers (SEO + protection)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # CSP permissif par défaut — à resserrer selon le thème
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+</IfModule>
+# End - Security headers
+
+# Begin - Performance: compression + cache navigateur
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType application/json "access plus 1 hour"
+</IfModule>
+# End - Performance
 
 # Begin - Cache hashed bundles
 # Files under a `_app/immutable/` folder (the Admin panel and other SvelteKit-based

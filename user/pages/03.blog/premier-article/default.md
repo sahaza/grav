@@ -2,9 +2,18 @@
 title: Premier article
 menu: Premier article
 date: 2025-01-15
+metadata:
+    description: 'Découvrez pourquoi Grav CMS est un excellent choix : rapide, sécurisé, sans base de données, chaque page est un simple fichier Markdown.'
+    keywords: 'grav, cms, flat-file, markdown, tutoriel, pourquoi grav'
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1'
+    og:title: 'Pourquoi choisir Grav comme CMS en 2025 ?'
+    og:description: 'Grav est un CMS flat-file rapide et sécurisé. Découvrez ses avantages : pas de base de données, contenu en Markdown, versionnable avec Git.'
+    twitter:card: 'summary_large_image'
 taxonomy:
     categorie: [actualites]
     etiquette: [grav, tutoriel]
+seo:
+    type: article
 ---
 
 # Bienvenue sur notre premier article

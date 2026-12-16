@@ -1,6 +1,19 @@
 ---
 title: Accueil
+menu: Accueil
 body_classes: title-center title-h1h2
+metadata:
+  description: 'Bienvenue sur Mon Site Grav — un site rapide, sécurisé et 100% français propulsé par le CMS flat-file Grav 2.0.'
+  keywords: 'grav, cms flat-file, site français, cms sans base de données, php 8.3'
+  robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  og:title: 'Mon Site Grav — CMS flat-file rapide en français'
+  og:description: 'Découvrez Grav 2.0 : un CMS moderne sans base de données, rapide et sécurisé.'
+  twitter:card: 'summary_large_image'
+  twitter:title: 'Mon Site Grav — CMS flat-file rapide en français'
+  twitter:description: 'Découvrez Grav 2.0 : un CMS moderne sans base de données.'
+seo:
+  type: website
+  canonical: 'https://monsite.fr/accueil'
 ---
 
 # Bienvenue sur Grav 2.0 !
@@ -47,17 +60,17 @@ Créer une nouvelle page est simple avec **Grav**. Suivez ces étapes :
 
 ### Nouveautés de Grav 2.0
 
-Grav 2.0 est la plus grande version de l'histoire du projet — un cœur modernisé, une administration reconstruite, un nouveau thème par défaut et une pile de dépendances mise à jour. La plupart de ce que vous connaissez déjà fonctionne toujours, mais tout ce qui est sous le capot a été affûté.
+Grav 2.0 est la plus grande version de l'histoire du projet — un cœur modernisé, une administration reconstruite, un nouveau thème par défaut et une pile de dépendances mise à jour.
 
 * **PHP 8.3+** requis, avec un cœur modernisé et des internes typés partout.
 * Pile **Symfony 7 + Twig 3**, apportant les dernières améliorations du framework et un support à long terme.
-* **Quark 2** comme thème par défaut — [Blades CSS](https://blades.ninja/), Font Awesome 7, mode auto/clair/sombre persisté via `localStorage`, polices Cal Sans + Inter hébergées localement, et un système de design inspiré de Cal.com.
-* **Admin 2.0** — une interface SPA entièrement alimentée par API, nettement plus rapide, plus réactive et découplée des rendus de pages. Navigation, sauvegardes de formulaires et opérations sur les médias ne déclenchent plus de rechargements complets.
+* **Quark 2** comme thème par défaut — [Blades CSS](https://blades.ninja/), Font Awesome 7, mode auto/clair/sombre persisté via `localStorage`, polices Cal Sans + Inter hébergées localement.
+* **Admin 2.0** — une interface SPA entièrement alimentée par API, nettement plus rapide, plus réactive et découplée des rendus de pages.
 * **API REST publique** — les mêmes points d'accès qui alimentent Admin 2.0 sont disponibles pour vos propres outils et intégrations.
-* **Alertes Markdown GitHub** — le plugin historique `markdown-notices` a été remplacé par `github-markdown-alerts`, utilisant la syntaxe familière `> [!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]`.
-* **Mise en cache et pipeline d'assets raffinés** — invalidation plus propre, démarrages à froid plus rapides et empreintes de dépendances plus intelligentes.
-* **Sécurité renforcée par défaut** — en-têtes CSP resserrés, gestion moderne des sessions et assainissement des entrées amélioré dans les plugins du cœur.
-* **Meilleure ergonomie développeur** — typages plus stricts, signatures d'événements plus claires et chemins de dépréciation plus nets.
+* **Alertes Markdown GitHub** — syntaxe familière `> [!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]`.
+* **Mise en cache et pipeline d'assets raffinés** — invalidation plus propre, démarrages à froid plus rapides.
+* **Sécurité renforcée par défaut** — en-têtes CSP resserrés, gestion moderne des sessions.
+* **Meilleure ergonomie développeur** — typages plus stricts, signatures d'événements plus claires.
 
 > [!IMPORTANT]
-> La mise à niveau depuis Grav 1.x nécessite une migration. Suivez le guide étape par étape sur [getgrav.org/migrate-to-2](https://getgrav.org/migrate-to-2) — il couvre les vérifications préalables, la migration elle-même et ce qu'il faut vérifier ensuite.
+> La mise à niveau depuis Grav 1.x nécessite une migration. Suivez le guide étape par étape sur [getgrav.org/migrate-to-2](https://getgrav.org/migrate-to-2).

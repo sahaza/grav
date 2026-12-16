@@ -2,7 +2,23 @@ title: Mon Site Grav
 author:
   name: Jean Dupont
   email: 'contact@monsite.fr'
+  url: 'https://monsite.fr'
 metadata:
-  description: 'Un site propulsé par Grav, le CMS flat-file rapide, simple et puissant.'
-  keywords: 'grav, cms, flat-file, site français'
+  description: 'Un site propulsé par Grav, le CMS flat-file rapide, simple et puissant. 100% français, sans base de données.'
+  keywords: 'grav, cms, flat-file, site français, php 8.3, symfony 7, twig 3'
+  og:site_name: 'Mon Site Grav'
+  og:locale: 'fr_FR'
+  twitter:site: '@monsitegrav'
+  twitter:creator: '@jeandupont'
 taxonomies: [categorie, etiquette]
+social:
+  twitter: 'https://twitter.com/monsitegrav'
+  linkedin: 'https://linkedin.com/company/monsitegrav'
+  github: 'https://github.com/monsitegrav'
+seo:
+  site_type: 'WebSite'
+  organization:
+    name: 'Mon Site Grav'
+    type: 'Organization'
+    logo: 'https://monsite.fr/user/themes/grav-fr/images/logo.png'
+    contact_email: 'contact@monsite.fr'

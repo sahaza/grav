@@ -1,6 +1,14 @@
 ---
 title: Contact
 menu: Contact
+metadata:
+    description: 'Contactez-nous : formulaire, e-mail et adresse postale. Nous répondons sous 24h ouvrées.'
+    keywords: 'contact, nous écrire, support'
+    robots: 'index, follow'
+    og:title: 'Contact — Nous contacter'
+    twitter:card: 'summary'
+seo:
+    type: website
 ---
 
 # Nous contacter
